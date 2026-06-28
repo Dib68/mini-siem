@@ -148,7 +148,6 @@ app-layer:
       memcap: 64mb
 
 rule-files:
-  - suricata.rules
   - /etc/suricata/rules/local.rules
   - /etc/suricata/rules/threat-intel.rules
 
