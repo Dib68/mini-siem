@@ -29,7 +29,7 @@ print_banner() {
   echo "  ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝    ╚══════╝╚═╝╚══════╝╚═╝     ╚═╝"
   echo -e "${NC}"
   echo -e "  ${BLD}Threat Detection Lab${NC} — ELK 8.14 + Suricata + MITRE ATT&CK"
-  echo -e "  https://github.com/Dib68/virtual-machine-Soc"
+  echo -e "  https://github.com/Dib68/mini-siem"
   echo ""
 }
 
@@ -138,7 +138,7 @@ fi
 echo ""
 step "Starting Mini-SIEM stack..."
 docker compose up -d
-ok "Stack started (7 containers)"
+ok "Stack started (8 containers)"
 
 # ── 6. Wait for Elasticsearch ────────────────────────────
 echo ""
@@ -209,7 +209,7 @@ ES_DOCS=$(curl -sf "${ES_URL}/_count" 2>/dev/null | python3 -c "import sys,json;
 ok "Elasticsearch: ${ES_DOCS} documents indexed"
 
 RUNNING=$(docker compose ps --status running 2>/dev/null | grep -c "running" || echo "0")
-ok "$RUNNING / 7 containers running"
+ok "$RUNNING / 8 containers running"
 
 # ── 10. Summary ──────────────────────────────────────────
 END_TS=$(date +%s)

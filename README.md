@@ -1,6 +1,6 @@
 # Mini-SIEM: Threat Detection Lab
 
-![CI](https://github.com/Dib68/virtual-machine-Soc/actions/workflows/validate-siem.yml/badge.svg)
+![CI](https://github.com/Dib68/mini-siem/actions/workflows/validate-siem.yml/badge.svg)
 ![ELK Stack](https://img.shields.io/badge/ELK-8.14.3-005571?style=flat&logo=elastic)
 ![Suricata](https://img.shields.io/badge/Suricata-IDS%2FIPS-orange?style=flat)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-v14-red?style=flat)
@@ -14,8 +14,8 @@
 > Built by a SOC Analyst candidate to demonstrate end-to-end threat detection skills.
 
 ```bash
-git clone https://github.com/Dib68/virtual-machine-Soc.git
-cd "virtual-machine-Soc/mini-siem"
+git clone https://github.com/Dib68/mini-siem.git
+cd mini-siem
 chmod +x setup.sh && ./setup.sh     # one-command setup
 make attack-all                      # run all 4 attack simulations
 # → open http://localhost:5601
@@ -122,8 +122,8 @@ make attack-all                      # run all 4 attack simulations
 ### Option A — Makefile (recommended)
 
 ```bash
-git clone https://github.com/Dib68/virtual-machine-Soc.git
-cd "virtual-machine-Soc/mini-siem"
+git clone https://github.com/Dib68/mini-siem.git
+cd mini-siem
 
 make up            # Start the full stack
 make attack-all    # Run all 4 attack simulations (auto Docker fallback if tools missing)
@@ -793,6 +793,6 @@ Never run attack scripts against systems you do not own.
 
 **Damiano Di Biase** — Cybersecurity Specialist (EPICODE 2026)  
 Certifications in progress: CompTIA Security+ · Cisco CCNA  
-[LinkedIn](https://linkedin.com/in/damiano-di-biase) · [GitHub](https://github.com/damiano-dibiase)
+[LinkedIn](https://linkedin.com/in/damiano-di-biase) · [GitHub](https://github.com/Dib68)
 
 > *"Detection is not about seeing every packet — it's about knowing which ones matter."*

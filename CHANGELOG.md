@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 
+## [v13] — 2026-06-28
+
+### Fixed (standalone repo migration)
+- **CI workflow**: removed `paths: mini-siem/**` filter and `defaults: working-directory: mini-siem` — these were written for the parent monorepo; in the standalone repo, files are at root level so the workflow would never trigger. CI now fires on every push to `main`/`develop` and every pull request.
+- **CI workflow**: Suricata Docker mount path `$GITHUB_WORKSPACE/mini-siem/config/suricata` → `$GITHUB_WORKSPACE/config/suricata` (same root-level fix)
+- **README CI badge**: URL pointed to `Dib68/virtual-machine-Soc` → `Dib68/mini-siem`
+- **README clone URL**: `git clone .../virtual-machine-Soc.git && cd virtual-machine-Soc/mini-siem` → `git clone .../mini-siem.git && cd mini-siem` (both occurrences)
+- **README GitHub link**: `github.com/damiano-dibiase` → `github.com/Dib68`
+- **setup.sh banner URL**: `Dib68/virtual-machine-Soc` → `Dib68/mini-siem`
+- **setup.sh container count**: `7 containers` → `8 containers` (metricbeat is the 8th service)
+- **`.gitattributes`**: added to enforce LF line endings on all text files — prevents CRLF corruption when scripts are executed on Linux/Docker after being checked out on Windows
+
+---
+
 ## [v12] — 2026-06-25
 
 ### Added

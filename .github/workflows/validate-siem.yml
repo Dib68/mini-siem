@@ -3,15 +3,7 @@ name: Validate Mini-SIEM
 on:
   push:
     branches: [main, develop]
-    paths:
-      - 'mini-siem/**'
   pull_request:
-    paths:
-      - 'mini-siem/**'
-
-defaults:
-  run:
-    working-directory: mini-siem
 
 jobs:
   # ── 1. Validate YAML configs ─────────────────────────────────
@@ -117,7 +109,7 @@ jobs:
       - name: Test Suricata rule syntax
         run: |
           docker run --rm \
-            -v "${{ github.workspace }}/mini-siem/config/suricata:/etc/suricata:ro" \
+            -v "${{ github.workspace }}/config/suricata:/etc/suricata:ro" \
             jasonish/suricata:latest \
             -T -c /etc/suricata/suricata.yaml 2>&1 | \
             tee /tmp/suricata-test.log
